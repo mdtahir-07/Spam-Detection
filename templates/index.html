@@ -1,0 +1,517 @@
+{% extends 'base.html' %}
+{% block title %}Home - Spam Detection{% endblock %}
+{% block content %}
+
+<!-- ===== HERO SECTION (Blue Gradient + Background Image + Animation) ===== -->
+<section class="hero d-flex align-items-center justify-content-center text-center text-light position-relative">
+  <div class="container" data-aos="zoom-in" data-aos-duration="1500">
+    <h1 class="display-4 fw-bold mb-3">Spam Detection Using Machine Learning</h1>
+    <p class="lead mb-4">Empowering communication security with AI and NLP-based spam detection.</p>
+    <a href="/form" class="btn btn-light btn-lg px-4 rounded-pill shadow-sm">Try It Now</a>
+  </div>
+
+  <!-- Background Overlay -->
+  <div class="overlay position-absolute top-0 start-0 w-100 h-100"></div>
+
+  <!-- Background Animation -->
+  <div class="animated-bg"></div>
+</section>
+
+<!-- ===== CUSTOM STYLES ===== -->
+<style>
+  .hero {
+    min-height: 90vh;
+    position: relative;
+    overflow: hidden;
+    /* Gradient + Background Image */
+    background: linear-gradient(rgba(15,32,39,0.6), rgba(32,58,67,0.6)), 
+                url('https://www.shutterstock.com/shutterstock/videos/1102692525/thumb/1.jpg?ip=x480') center/cover no-repeat;
+  }
+
+  .overlay {
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1;
+  }
+
+  .hero .container {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Floating animated gradient circles */
+  .animated-bg::before,
+  .animated-bg::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    animation: move 10s infinite alternate ease-in-out;
+    z-index: 2;
+  }
+
+  .animated-bg::before {
+    width: 400px;
+    height: 400px;
+    background: rgba(0, 123, 255, 0.6);
+    top: -100px;
+    left: -150px;
+  }
+
+  .animated-bg::after {
+    width: 450px;
+    height: 450px;
+    background: rgba(0, 191, 255, 0.4);
+    bottom: -150px;
+    right: -150px;
+    animation-delay: 2s;
+  }
+
+  @keyframes move {
+    0% {
+      transform: translate(0, 0) scale(1);
+    }
+    100% {
+      transform: translate(60px, 40px) scale(1.1);
+    }
+  }
+
+  .btn-light:hover {
+    background-color: #00bfff;
+    color: rgb(253, 251, 251);
+    transform: scale(1.05);
+    transition: all 0.3s ease;
+  }
+</style>
+
+<!-- ===== AOS (Animation On Scroll) Library ===== -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init();
+</script>
+
+
+<!-- ===== ABOUT US ===== -->
+<section class="py-5" style="background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);">
+  <div class="container">
+    <div class="row align-items-center">
+      
+      <!-- Image Column -->
+      <div class="col-md-6 mb-4" data-aos="fade-right">
+        <div class="img-wrapper rounded shadow-lg overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1607706189992-eae578626c86" 
+               class="img-fluid" alt="Spam Detection Concept">
+          <div class="img-overlay"></div>
+        </div>
+      </div>
+
+      <!-- Content Column -->
+      <div class="col-md-6 text-light" data-aos="fade-left">
+        <h2 class="fw-bold mb-3">About Us</h2>
+        <p class="lead">
+          We are a team of passionate Data Science students dedicated to building real-world AI applications.  
+          This <strong>Spam Detection System</strong> uses Machine Learning and Natural Language Processing (NLP) 
+          to classify messages as spam or legitimate (ham). Our goal is to make communication safer and more efficient.
+        </p>
+
+        <ul class="list-unstyled mt-4">
+          <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Built with <strong>Python</strong> and <strong>Flask</strong></li>
+          <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Uses <strong>Scikit-learn</strong> and <strong>TF-IDF</strong> vectorization</li>
+          <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Provides real-time, accurate spam detection</li>
+          <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Responsive and user-friendly design with <strong>Bootstrap 5</strong></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== CUSTOM STYLES ===== -->
+<style>
+  .img-wrapper {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .img-wrapper img {
+    transition: transform 1s ease;
+  }
+
+  .img-wrapper:hover img {
+    transform: scale(1.08);
+  }
+
+  .img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(0,123,255,0.2), rgba(102,16,242,0.2));
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+
+  .img-wrapper:hover .img-overlay {
+    opacity: 1;
+  }
+
+  h2 {
+    font-weight: 700;
+  }
+
+  ul li {
+    font-size: 1rem;
+  }
+</style>
+
+<!-- AOS Animation Library -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    once: true,
+    duration: 1000,
+    easing: 'ease-in-out'
+  });
+</script>
+
+    
+
+<!-- ===== HOW IT WORKS (Animated + Modern Design) ===== -->
+<section class="how-it-works py-5 text-light position-relative">
+  <div class="container text-center" data-aos="fade-up" data-aos-duration="1200">
+    <h2 class="fw-bold mb-5">🚀 How It Works</h2>
+    <p class="text-light mb-5" style="max-width: 750px; margin: 0 auto;">
+      The spam detection system uses advanced Natural Language Processing (NLP) techniques combined with a Machine Learning model to filter unwanted messages efficiently.
+    </p>
+
+    <div class="row g-4">
+      <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="card step-card h-100">
+          <div class="card-body">
+            <div class="icon mb-3"><i class="bi bi-funnel-fill"></i></div>
+            <h5 class="fw-bold mb-2">1️⃣ Data Cleaning</h5>
+            <p>All messages are preprocessed by removing special characters, URLs, and stopwords.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="card step-card h-100">
+          <div class="card-body">
+            <div class="icon mb-3"><i class="bi bi-vector-pen"></i></div>
+            <h5 class="fw-bold mb-2">2️⃣ Feature Extraction</h5>
+            <p>Text is transformed into numerical features using TF-IDF for better machine understanding.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="card step-card h-100">
+          <div class="card-body">
+            <div class="icon mb-3"><i class="bi bi-cpu-fill"></i></div>
+            <h5 class="fw-bold mb-2">3️⃣ Model Training</h5>
+            <p>The Naive Bayes algorithm learns spam patterns from a labeled dataset efficiently.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="400">
+        <div class="card step-card h-100">
+          <div class="card-body">
+            <div class="icon mb-3"><i class="bi bi-chat-left-text-fill"></i></div>
+            <h5 class="fw-bold mb-2">4️⃣ Prediction</h5>
+            <p>Instantly predicts whether a new message is spam or not with high accuracy.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background Effect -->
+  <div class="bg-overlay"></div>
+</section>
+
+<!-- ===== CUSTOM STYLES ===== -->
+<style>
+  .how-it-works {
+    background: linear-gradient(90deg, #0f2027, #203a43, #2c5364),  
+                center/cover no-repeat;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .how-it-works .bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(), transparent 70%;
+    animation: pulse 6s infinite alternate;
+  }
+
+  @keyframes pulse {
+    from { transform: scale(1); opacity: 0.8; }
+    to { transform: scale(1.2); opacity: 0.5; }
+  }
+
+  .step-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    transition: all 0.4s ease;
+    color: white;
+  }
+
+  .step-card:hover {
+    background: rgba(0, 123, 255, 0.3);
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 0 25px rgba(0, 123, 255, 0.4);
+  }
+
+  .step-card .icon {
+    font-size: 2rem;
+    color: #00bfff;
+  }
+</style>
+
+<!-- ===== Bootstrap Icons & AOS ===== -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>AOS.init();</script>
+
+<!-- ===== MODEL PERFORMANCE (Animated Modern Style) ===== -->
+<section class="py-5 text-light" 
+  style="background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-5" data-aos="fade-up" data-aos-duration="800">Model Performance</h2>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+        <div class="card border-0 shadow-lg p-4 h-100 text-dark rounded-4">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTN54QP6_Qb5DnEuV6iBzbBuU9BYew0dH5VHsKB3CEvzFnLAEu-CnUlSbKw5wK83es8Zkc&usqp=CAU" 
+               class="img-fluid rounded mb-3" alt="Accuracy">
+          <h5 class="fw-bold text-primary">High Accuracy</h5>
+          <p>Achieved <strong>96% accuracy</strong> on validation data through balanced model training.</p>
+          <div class="progress" style="height: 8px;">
+            <div class="progress-bar bg-success" style="width: 96%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="400">
+        <div class="card border-0 shadow-lg p-4 h-100 text-dark rounded-4">
+          <img src="https://pg-p.ctme.caltech.edu/wp-content/uploads/sites/4/2023/03/data_scientist_skills.jpg" 
+               class="img-fluid rounded mb-3" alt="Speed">
+          <h5 class="fw-bold text-primary">Fast Processing</h5>
+          <p>Optimized TF-IDF pipeline ensures lightning-fast preprocessing and predictions.</p>
+          <div class="progress" style="height: 8px;">
+            <div class="progress-bar bg-info" style="width: 90%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="600">
+        <div class="card border-0 shadow-lg p-4 h-100 text-dark rounded-4">
+          <img src="https://ianchristopherryan.com/assets/images/blog/20240724/SpamAI.jpg" 
+               class="img-fluid rounded mb-3" alt="Scalability">
+          <h5 class="fw-bold text-primary">Scalable Solution</h5>
+          <p>Easily extendable to <strong>email filters</strong>, <strong>social media moderation</strong>, or <strong>chatbots</strong>.</p>
+          <div class="progress" style="height: 8px;">
+            <div class="progress-bar bg-warning" style="width: 85%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AOS Animation Library -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    once: true,
+    duration: 1000,
+    easing: 'ease-in-out'
+  });
+</script>
+
+
+<!-- ===== WHY THIS PROJECT MATTERS ===== -->
+<section class="py-5 text-center text-light"
+  style="background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);">
+  <div class="container">
+    <h2 class="fw-bold mb-4">Why Spam Detection Matters</h2>
+    <p class="mx-auto" style="max-width: 800px;">
+      Spam messages are a growing issue that can lead to scams, phishing, and data theft. 
+      Automating the detection process using NLP not only improves security but also enhances digital communication experiences globally.
+    </p>
+  </div>
+</section>
+
+<!-- ===== API EXAMPLES ===== -->
+<section class="py-5 bg-light text-center" style="background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);">
+  <div class="container">
+    <h2 class="fw-bold mb-4" data-aos="fade-up" style="color: #eeeff0;">API Example Queries</h2>
+    <p class="mx-auto mb-5 text-light" style="max-width: 750px;" data-aos="fade-up" data-aos-delay="200">
+      Integrate the Spam Detection model in your applications via REST API. Here are some example requests:
+    </p>
+
+    <div class="row g-4 justify-content-center">
+      <!-- Card 1 -->
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="card shadow-lg h-100 p-4 rounded-4">
+          <h5 class="fw-bold text-primary mb-3">Example 1</h5>
+          <p><code>POST /api/predict {"message": "Win a free iPhone now!"}</code></p>
+          <p class="text-danger fw-bold">Response: Spam ✅</p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+        <div class="card shadow-lg h-100 p-4 rounded-4">
+          <h5 class="fw-bold text-primary mb-3">Example 2</h5>
+          <p><code>POST /api/predict {"message": "Can we meet tomorrow for lunch?"}</code></p>
+          <p class="text-success fw-bold">Response: Not Spam ✅</p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="500">
+        <div class="card shadow-lg h-100 p-4 rounded-4">
+          <h5 class="fw-bold text-primary mb-3">Example 3</h5>
+          <p><code>POST /api/predict {"message": "Congratulations! Claim your reward now."}</code></p>
+          <p class="text-danger fw-bold">Response: Spam ✅</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AOS Animation Library -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    once: true,
+    duration: 1000,
+    easing: 'ease-in-out'
+  });
+</script>
+
+<!-- AOS Animation Library (if not already included) -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    once: true,
+    duration: 1000,
+    easing: 'ease-in-out'
+  });
+</script>
+
+
+<!-- ===== ABOUT DEVELOPER (Cards with Animation) ===== -->
+<section class="py-5 text-center text-light" style="background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);">
+  <div class="container">
+    <h2 class="fw-bold mb-4" data-aos="fade-up">Meet the Developer</h2>
+    <p class="mx-auto mb-5" style="max-width: 750px;" data-aos="fade-up" data-aos-delay="200">
+      Hi! I'm a Data Science student passionate about AI and real-world Machine Learning applications.  
+      This project reflects my exploration into data analytics, web development, and UI/UX design.
+    </p>
+
+    <div class="row g-4 justify-content-center">
+      <!-- Card 1: Data Scientist -->
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="card bg-light text-dark shadow-lg h-100 rounded-4 p-4">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c" 
+               class="img-fluid rounded mb-3" alt="Data Scientist">
+          <h4 class="fw-bold text-primary mb-2">Data Scientist</h4>
+          <p>Skilled in Machine Learning, NLP, and Data Visualization. Passionate about extracting insights and building predictive models.</p>
+        </div>
+      </div>
+
+      <!-- Card 2: Web Developer -->
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+        <div class="card bg-light text-dark shadow-lg h-100 rounded-4 p-4">
+          <img src="https://images.unsplash.com/photo-1505685296765-3a2736de412f" 
+               class="img-fluid rounded mb-3" alt="Web Developer">
+          <h4 class="fw-bold text-primary mb-2">Web Developer</h4>
+          <p>Experienced in Flask, HTML, CSS, and JavaScript. Builds efficient and user-friendly web applications.</p>
+        </div>
+      </div>
+
+      <!-- Card 3: Web Designer -->
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="500">
+        <div class="card bg-light text-dark shadow-lg h-100 rounded-4 p-4">
+          <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d" 
+               class="img-fluid rounded mb-3" alt="Web Designer">
+          <h4 class="fw-bold text-primary mb-2">Web Designer</h4>
+          <p>Creative designer skilled in crafting visually appealing interfaces with Bootstrap and modern design principles.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AOS Animation Library -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    once: true,
+    duration: 1000,
+    easing: 'ease-in-out'
+  });
+</script>
+
+
+<!-- ===== CUSTOM STYLES ===== -->
+<style>
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+  .bg-video {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+  .overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: 1;
+  }
+  .hero-content { z-index: 2; }
+  .animate-slide {
+    animation: slideUp 1.2s ease-out forwards;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade {
+    animation: fadeIn 2s ease-in forwards;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .step-box {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid #fff;
+    transition: all 0.3s ease;
+  }
+  .step-box:hover {
+    transform: translateY(-10px);
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+  .card:hover {
+    transform: scale(1.03);
+    transition: all 0.3s ease;
+  }
+</style>
+
+{% endblock %}
